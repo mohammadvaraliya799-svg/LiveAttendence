@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Attendance System</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f9f9f9; text-align:center; padding:20px; }
+    h2 { color:#333; }
+    .card { background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.1); display:inline-block; }
+    video, canvas { border-radius:12px; margin:10px; }
+    table { width:100%; border-collapse:collapse; margin-top:20px; }
+    th, td { padding:10px; border-bottom:1px solid #ddd; }
+    th { background:#4CAF50; color:white; }
+    .btn { padding:10px 15px; border:none; border-radius:8px; background:#4CAF50; color:#fff; cursor:pointer; }
+    .btn:hover { background:#45a049; }
+  </style>
+</head>
+<body>
+  <h2>📸 Live Attendance Capture</h2>
+  <div class="card">
+    <select id="nameSelect">
+      <option value="">-- Select Name --</option>
+      <option>Akshat</option>
+      <option>Varaliya</option>
+      <option>Farhan</option>
+      <option>Sarha</option>
+        <option>eric</option>
+        <option>harihom</option>
+        <option>arman</option>
+        <option>said kadival</option>
+        <option>slock</option>
+        <option>ravi</option>
+        <option>lavdip</option>
+        <option>ramesh</option>
+        <option>vishal</option>
+        <option>yash</option>
+        <option>jay</option>
+        <option>raj</option>
+        <option>dixit</option>
+        <option>nidhi</option>
+        <option>satyam</option>
+    </select>
+    <br><br>
+    <video id="video" width="320" height="240" autoplay></video><br>
+    <button class="btn" onclick="capture()">Mark Attendance</button>
+    <canvas id="canvas" width="320" height="240" style="display:none;"></canvas>
+  </div>
+
+  <h3>Attendance Records</h3>
+  <table id="attendanceTable">
+    <tr>
+      <th>Name</th>
+      <th>Date & Time</th>
+      <th>Snapshot</th>
+    </tr>
+  </table>
+
+<script>
+  const video = document.getElementById("video");
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+
+  navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => { video.srcObject = stream; });
+
+  function capture(){
+    const name = document.getElementById("nameSelect").value;
+    if(!name){ alert("Please select a name!"); return; }
+
+    ctx.drawImage(video,0,0,320,240);
+    const dataUrl = canvas.toDataURL();
+
+    const table = document.getElementById("attendanceTable");
+    const row = table.insertRow();
+    row.insertCell(0).innerText = name;
+    row.insertCell(1).innerText = new Date().toLocaleString();
+    row.insertCell(2).innerHTML = `<img src="${dataUrl}" width="80"/>`;
+  }
+</script>
+</body>
+</html>
